@@ -1,17 +1,30 @@
-import './index.css'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Services from './components/Services'
-import Process from './components/Process'
+import HeroSpline from './components/HeroSpline'
+import TheProblem from './components/TheProblem'
+import HowWeThink from './components/HowWeThink'
+import SystemsWeBuild from './components/SystemsWeBuild'
+import BeforeAfter from './components/BeforeAfter'
+import Portfolio from './components/Portfolio'
+import KreargLabs from './components/KreargLabs'
+import AnimatedStats from './components/AnimatedStats'
+import StackValues from './components/StackValues'
+import Contact from './components/Contact'
 import { CTA, Footer } from './components/CtaFooter'
 
 export default function App() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <Services />
-      <Process />
+      <HeroSpline />
+      <TheProblem />
+      <HowWeThink />
+      <SystemsWeBuild />
+      <BeforeAfter />
+      <Portfolio />
+      <KreargLabs />
+      <AnimatedStats />
+      <StackValues />
+      <Contact />
       <CTA />
       <Footer />
     </>

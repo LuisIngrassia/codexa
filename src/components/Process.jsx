@@ -11,32 +11,33 @@ export default function Process() {
   const [ref, visible] = useReveal()
 
   return (
-    <section id="proceso" className="px-12 py-[120px] bg-[#111]">
+    <section id="proceso" className="px-16 py-[120px] bg-gradient-to-b from-slate-50 to-white">
       <div ref={ref} className={`transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
         <div className="mb-16">
-          <div className="text-orange-500 text-[11px] tracking-[3px] uppercase mb-3.5" style={{ fontFamily: 'var(--font-mono)' }}>
+          <div className="text-blue-600 text-[11px] tracking-[0.25em] uppercase mb-3.5 font-semibold">
             // proceso
           </div>
-          <h2 className="font-extrabold tracking-[-1.5px] leading-none" style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}>
+          <h2 className="leading-none text-slate-900" style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}>
             Cómo<br />trabajamos
           </h2>
         </div>
 
         <div className="grid grid-cols-4 gap-0 relative">
           <div
-            className="absolute top-6 left-[12.5%] right-[12.5%] h-px opacity-40"
-            style={{ background: 'linear-gradient(90deg, transparent, #f97316, #f97316, transparent)' }}
+            className="absolute top-6 left-[12.5%] right-[12.5%] h-px opacity-30"
+            style={{ background: 'linear-gradient(90deg, transparent, #1e40af, #1e40af, transparent)' }}
           />
-          {steps.map(({ num, title, desc }) => (
-            <div key={num} className="px-6 flex flex-col items-center text-center">
-              <div
-                className="w-12 h-12 rounded-full border border-orange-500 flex items-center justify-center text-orange-500 mb-6 bg-[#111] relative z-10"
-                style={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}
-              >
+          {steps.map(({ num, title, desc }, idx) => (
+            <div
+              key={num}
+              className="px-6 flex flex-col items-center text-center group"
+              style={{ animationDelay: `${idx * 0.15}s` }}
+            >
+              <div className="text-[13px] w-12 h-12 rounded-full border border-blue-600 flex items-center justify-center text-blue-600 mb-6 bg-white relative z-10 font-semibold group-hover:bg-blue-50 group-hover:shadow-lg transition-all duration-300">
                 {num}
               </div>
-              <div className="text-base font-bold mb-2.5 tracking-[-0.3px]">{title}</div>
-              <div className="text-xs text-[#888] leading-relaxed" style={{ fontFamily: 'var(--font-mono)', fontWeight: 300 }}>
+              <div className="text-base font-bold mb-2.5 text-slate-900 group-hover:text-blue-600 transition-colors duration-300">{title}</div>
+              <div className="text-xs text-slate-600 leading-[1.65] font-normal group-hover:text-slate-700 transition-colors duration-300">
                 {desc}
               </div>
             </div>

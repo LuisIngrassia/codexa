@@ -1,87 +1,72 @@
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col justify-center px-12 pt-[120px] pb-20 relative overflow-hidden">
-      {/* Grid bg */}
+    <section className="min-h-screen flex flex-col justify-center px-16 pt-[120px] pb-20 relative overflow-hidden">
+      {/* Tech grid background */}
       <div
-        className="absolute inset-0 opacity-40"
+        className="absolute inset-0 opacity-[0.08]"
         style={{
-          backgroundImage: 'linear-gradient(#222 1px, transparent 1px), linear-gradient(90deg, #222 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          maskImage: 'radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%)',
+          backgroundImage: 'linear-gradient(#1e40af 1px, transparent 1px), linear-gradient(90deg, #1e40af 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+          maskImage: 'radial-gradient(ellipse 100% 60% at 50% 40%, black 20%, transparent 100%)',
         }}
       />
-      {/* Glow */}
+
+      {/* System nodes glow */}
       <div
-        className="absolute pointer-events-none"
-        style={{
-          width: 600, height: 600, borderRadius: '50%',
-          background: 'radial-gradient(circle, #f9731615 0%, transparent 70%)',
-          top: -100, right: -100,
-        }}
+        className="absolute pointer-events-none w-[900px] h-[900px] rounded-full top-[-200px] right-[-300px] animate-glow"
+        style={{ background: 'radial-gradient(circle, #1e40af12 0%, transparent 60%)' }}
+      />
+      <div
+        className="absolute pointer-events-none w-[600px] h-[600px] rounded-full bottom-[-200px] left-[-100px] animate-glow"
+        style={{ background: 'radial-gradient(circle, #0ea5e912 0%, transparent 60%)', animationDelay: '1.5s' }}
       />
 
       <div className="relative z-10">
-        <div
-          className="inline-flex items-center gap-2 border rounded-full mb-8 w-fit"
-          style={{
-            fontFamily: 'var(--font-mono)', fontSize: 12, color: '#f97316',
-            borderColor: '#f9731622', padding: '6px 14px',
-            animation: 'fadeUp 0.6s ease both',
-          }}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-          Software Studio — Argentina
+        {/* Status badge */}
+        <div className="inline-flex items-center gap-2 border rounded-full mb-8 w-fit text-[12px] text-blue-600 border-blue-300 px-4 py-2.5 animate-fade-up bg-blue-50/80 backdrop-blur-sm">
+          <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+          Sistemas de infraestructura digital
         </div>
 
+        {/* Main headline */}
         <h1
-          className="font-extrabold leading-[0.95] tracking-[-3px] max-w-4xl"
-          style={{ fontSize: 'clamp(52px, 8vw, 96px)', animation: 'fadeUp 0.6s 0.1s ease both', animationFillMode: 'both' }}
+          className="leading-[0.95] tracking-tight max-w-[950px] animate-fade-up text-slate-900 [animation-delay:0.1s] font-bold"
+          style={{ fontSize: 'clamp(48px, 7.5vw, 88px)' }}
         >
-          Construimos<br />
-          el software que<br />
-          <span className="text-orange-500">tu negocio</span><br />
-          necesita.
+          Transformamos operaciones<br />
+          caóticas en<br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">sistemas inteligentes</span>
         </h1>
 
-        <p
-          className="text-lg text-[#888] max-w-xl leading-relaxed mt-7"
-          style={{ fontFamily: 'var(--font-mono)', fontWeight: 300, animation: 'fadeUp 0.6s 0.2s ease both', animationFillMode: 'both' }}
-        >
-          Desarrollo web, e-commerce, control de stock, software interno y automatizaciones. Del concepto al producto.
+        {/* Subheading */}
+        <p className="text-[18px] text-slate-600 max-w-[580px] leading-relaxed mt-8 animate-fade-up [animation-delay:0.2s] font-normal">
+          No construimos websites. Diseñamos infraestructura digital que automatiza, escala y potencia operaciones complejas.
         </p>
 
-        <div className="flex gap-4 mt-11" style={{ animation: 'fadeUp 0.6s 0.3s ease both', animationFillMode: 'both' }}>
-          <button className="bg-orange-500 text-white px-7 py-3.5 rounded-[10px] text-[15px] font-semibold border-none cursor-pointer hover:opacity-85 hover:-translate-y-px transition-all">
-            Ver servicios
+        {/* CTA buttons */}
+        <div className="flex gap-4 mt-12 animate-fade-up [animation-delay:0.3s]">
+          <button className="bg-blue-600 text-white px-8 py-3.5 rounded-lg text-[15px] font-semibold border-none cursor-pointer hover:bg-blue-700 hover:-translate-y-0.5 transition-all shadow-md hover:shadow-lg">
+            Explorar sistemas
           </button>
-          <button className="bg-transparent text-white px-7 py-3.5 rounded-[10px] text-[15px] font-medium border border-[#333] cursor-pointer hover:border-[#666] hover:-translate-y-px transition-all">
-            Hablemos de tu proyecto →
+          <button className="bg-white text-slate-900 px-8 py-3.5 rounded-lg text-[15px] font-semibold border border-slate-300 cursor-pointer hover:border-blue-300 hover:shadow-md hover:-translate-y-0.5 transition-all">
+            Diagnosticar infraestructura →
           </button>
         </div>
 
-        <div
-          className="flex gap-12 mt-20 pt-12 border-t border-[#222]"
-          style={{ animation: 'fadeUp 0.6s 0.4s ease both', animationFillMode: 'both' }}
-        >
+        {/* Key stats */}
+        <div className="flex gap-16 mt-24 pt-12 border-t border-slate-200 animate-fade-up [animation-delay:0.4s]">
           {[
-            { num: '50+', label: 'proyectos entregados' },
-            { num: '100%', label: 'código a medida' },
-            { num: '48h', label: 'tiempo de respuesta' },
+            { num: '50+', label: 'sistemas en producción' },
+            { num: '80%', label: 'reducción en procesos manuales' },
+            { num: '4.9/5', label: 'satisfacción operacional' },
           ].map(({ num, label }) => (
             <div key={label}>
-              <div className="text-4xl font-extrabold tracking-[-1px] text-white">{num}</div>
-              <div className="text-[13px] text-[#888] mt-1" style={{ fontFamily: 'var(--font-mono)' }}>{label}</div>
+              <div className="text-[40px] font-bold tracking-tight text-slate-900 leading-none">{num}</div>
+              <div className="text-[13px] text-slate-600 mt-2 font-medium">{label}</div>
             </div>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </section>
   )
 }

@@ -6,20 +6,22 @@ export function CTA() {
     <div
       id="contacto"
       ref={ref}
-      className={`mx-12 mb-[120px] bg-[#1a1a1a] border border-[#222] rounded-2xl px-16 py-[72px] flex items-center justify-between gap-10 relative overflow-hidden transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+      className={`mx-16 mb-[120px] bg-gradient-to-br from-blue-50 to-white border border-slate-300 rounded-3xl px-16 py-[72px] flex items-center justify-between gap-10 relative overflow-hidden transition-all duration-700 shadow-lg ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
     >
-      <div className="absolute right-[-80px] top-[-80px] w-[300px] h-[300px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #f9731618 0%, transparent 70%)' }} />
-      <div className="relative z-10">
-        <h2 className="font-extrabold tracking-[-1.5px] leading-[1.1] max-w-lg" style={{ fontSize: 'clamp(28px, 3vw, 44px)' }}>
-          ¿Tenés un proyecto<br />en mente<span className="text-orange-500">?</span>
+      <div
+        className="absolute right-[-80px] top-[-80px] w-[360px] h-[360px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #1e40af10 0%, transparent 70%)' }}
+      />
+      <div className="relative z-10 animate-slide-in-left">
+        <h2 className="leading-[1.1] max-w-[480px] text-slate-900 group" style={{ fontSize: 'clamp(28px, 3vw, 44px)' }}>
+          Tu operación necesita<br />diseño<span className="text-blue-600 group-hover:animate-float inline-block">.</span>
         </h2>
-        <p className="text-sm text-[#888] mt-3" style={{ fontFamily: 'var(--font-mono)', fontWeight: 300 }}>
-          Contanos de qué se trata y te respondemos en menos de 48 horas.
+        <p className="text-sm text-slate-600 mt-3 font-normal">
+          Diagnostiquemos tu infraestructura y diseñemos el sistema que necesitás.
         </p>
       </div>
-      <button className="bg-orange-500 text-white px-9 py-4 rounded-[10px] text-base font-semibold border-none cursor-pointer hover:opacity-85 hover:-translate-y-px transition-all whitespace-nowrap relative z-10">
-        Empezar ahora →
+      <button className="bg-blue-600 text-white px-9 py-4 rounded-lg text-base font-bold border-none cursor-pointer hover:bg-blue-700 hover:-translate-y-1 transition-all whitespace-nowrap relative z-10 shadow-md hover:shadow-lg animate-slide-in-right group">
+        <span className="inline-block group-hover:translate-x-1 transition-transform duration-300">Iniciar auditoría →</span>
       </button>
     </div>
   )
@@ -27,13 +29,13 @@ export function CTA() {
 
 export function Footer() {
   return (
-    <footer className="px-12 py-10 border-t border-[#222] flex items-center justify-between">
-      <span className="text-xs text-[#888]" style={{ fontFamily: 'var(--font-mono)' }}>
-        © 2025 Codexa Software Studio
+    <footer className="px-16 py-10 border-t border-slate-200 flex items-center justify-between">
+      <span className="text-xs text-slate-500 font-medium">
+        © 2025 KREARG Software Studio
       </span>
       <div className="flex gap-7">
-        {['LinkedIn', 'GitHub', 'hola@codexa.dev'].map(link => (
-          <a key={link} href="#" className="text-xs text-[#888] no-underline hover:text-white transition-colors" style={{ fontFamily: 'var(--font-mono)' }}>
+        {['LinkedIn', 'GitHub', 'hola@krearg.dev'].map(link => (
+          <a key={link} href="#" className="text-xs text-slate-500 no-underline hover:text-blue-600 transition-colors font-medium">
             {link}
           </a>
         ))}
